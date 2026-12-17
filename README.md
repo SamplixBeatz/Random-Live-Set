@@ -6,3 +6,5 @@ random instrument (Ableton stock sounds or your installed VST plug-ins) onto eac
 It consists of two parts that work together:
 - A Max for Live device that lives on the Master track.
 - A Remote Script that does the real work (creating tracks, loading instruments).
+
+Please read the README.md file for instructions.
