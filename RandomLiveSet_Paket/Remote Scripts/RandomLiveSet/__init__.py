@@ -112,14 +112,6 @@ def plugin_key(name):
     return name
 
 
-def track_prefix(name, fallback):
-    """Art aus "# Art - Preset", auch wenn Live das # schon durch die Nummer ersetzt hat."""
-    if " - " not in name:
-        return fallback
-    head = name.split(" - ")[0].strip().lstrip("#0123456789 ")
-    return head or fallback
-
-
 # Sektionsschalter: ist der Schalter aus, werden seine Parameter nicht randomisiert.
 def _osc_gates():
     return [("Osc-%s On" % x, ["osc-%s *" % x.lower(), "%se *" % x.lower()]) for x in "BCD"]
@@ -407,8 +399,7 @@ class RandomLiveSet(ControlSurface):
         self.song().view.select_device(instrument)
         self.application().browser.load_item(preset)
         name = preset.name.rsplit(".", 1)[0]
-        prefix = track_prefix(track.name, label)
-        track.name = "# %s - %s" % (prefix, name)
+        track.name = "# %s" % name
         self._report.append("%d: %s" % (slot + 1, name))
 
     # ---------- VST ----------
@@ -544,9 +535,8 @@ class RandomLiveSet(ControlSurface):
             key = plugin_key(name)
             self.log_message("RandomLiveSet: All Installed geladen: %s | Ordner %s | Datenbank %s"
                              % (name, self._folders.get(key, "?"), ", ".join(self._details.get(key, [])) or "-"))
-        synth = self._plugin_list()[0].get(plugin_key(name), ("VST", False))[0]
         title = os.path.splitext(name)[0] if name.lower().endswith((".vst3", ".dll", ".vst")) else name
-        track.name = "# %s - %s" % (synth, title)
+        track.name = "# %s" % title
         if len(list(instrument.presets)) > 1:
             instrument.selected_preset_index = random.randrange(len(list(instrument.presets)))
 
@@ -558,8 +548,7 @@ class RandomLiveSet(ControlSurface):
         current = instrument.selected_preset_index
         index = random.choice([i for i in range(len(presets)) if i != current])
         instrument.selected_preset_index = index
-        prefix = track_prefix(track.name, "VST")
-        track.name = "# %s - %s: %s" % (prefix, instrument.name, presets[index])
+        track.name = "# %s" % instrument.name
         self._report.append("%d: %s" % (slot + 1, presets[index]))
 
     # ---------- Randomize (Stock-Devices) ----------
@@ -809,7 +798,7 @@ class RandomLiveSet(ControlSurface):
         if fresh and category not in (0, EMPTY):  # Drum Racks bleiben auf 0 dB
             self._set_volume(track)
         name = preset.name.rsplit(".", 1)[0]
-        track.name = "# Drums - Empty" if category == EMPTY else "# %s - %s" % (label, name)
+        track.name = "# Drum Rack" if category == EMPTY else "# %s" % name
         if self._mpe == 1 and category > EMPTY:  # Drums werden immer erstellt
             self._queue[0:0] = [(self._wait, slot, None)] * 2 + [(self._check_mpe, slot, (category, attempt))]
 

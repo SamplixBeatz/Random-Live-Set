@@ -67,7 +67,7 @@ Woodwind, Mallets, Voice, Ambience & FX.
 
 ### Good to know
 
-- Track names start with `#`. Live inserts the track number there.
+- Track names start with `#` (Live inserts the track number there), followed by the preset name for Stock instruments (e.g. `# Warm Bass`) or the plug-in name for VST instruments (e.g. `# Serum`). Empty Drum Racks are named `# Drum Rack`.
 - A track whose name contains `LS-ScaleLights` is never overwritten; it is moved to the end instead.
 - Group tracks and audio tracks with content are skipped.
 - Newly created (empty) tracks start at -6 dB, except Drum Racks, which stay at 0 dB. Tracks that already contain
