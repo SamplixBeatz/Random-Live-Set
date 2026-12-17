@@ -8,3 +8,7 @@ It consists of two parts that work together:
 - A Remote Script that does the real work (creating tracks, loading instruments).
 
 Please read the README.md file for instructions.
+
+![Random Live Set](https://github.com/SamplixBeatz/Random-Live-Set/blob/main/picture/RandomLiveSet.png)
+
+
