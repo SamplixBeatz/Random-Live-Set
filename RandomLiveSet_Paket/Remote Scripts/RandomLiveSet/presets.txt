@@ -1,0 +1,65 @@
+# Presets fuer das Device (Menue unten rechts im Fenster). Eine Aenderung gilt, sobald das Fenster
+# neu geoeffnet wird ("Hide Window", dann "Show Window").
+#
+# Aufbau:  [Name des Presets]
+#          tracks = Anzahl Spalten (1-10)
+#          amount = Randomization Amount in % (0-100)
+#          mpe    = yes oder no ("MPE only")
+#          track N = Stock: <Art>      oder      track N = VST: <Art>
+#          track N-M = ...             (mehrere Spuren auf einmal)
+#
+# Nicht genannte Spuren behalten die Stock-Standardwerte:
+#   1 Drums, 2 Bass, 3 Piano & Keys, 4 Lead, 5 Guitar & Plucked, 6 Strings, 7 Pad, 8 Brass,
+#   9 Woodwind, 10 Mallets
+# Stock-Arten: Drums, Drums (Empty), Bass, Brass, Guitar & Plucked, Lead, Mallets, Pad,
+#              Piano & Keys, Strings, Voice, Woodwind, Ambience & FX, All
+# VST-Arten:   All Installed, Keys, Analog, Wavetable, FM-Digital, Sampler, Hybrid, Acoustic,
+#              Experimental, All (List)
+# Das erste Preset ist die Voreinstellung des Devices.
+
+[Stock]
+tracks = 10
+amount = 25
+mpe = no
+
+[Stock random]
+tracks = 10
+amount = 25
+mpe = no
+track 1 = Stock: Drums
+track 2-10 = Stock: All
+
+[VST]
+tracks = 10
+amount = 25
+mpe = no
+track 1 = Stock: Drums
+track 2 = VST: Keys
+track 3 = VST: Analog
+track 4 = VST: Analog
+track 5 = VST: Wavetable
+track 6 = VST: FM-Digital
+track 7 = VST: Hybrid
+track 8 = VST: Acoustic
+track 9 = VST: Acoustic
+track 10 = VST: Experimental
+
+[VST random]
+tracks = 10
+amount = 25
+mpe = no
+track 1 = Stock: Drums
+track 2-10 = VST: All Installed
+
+[VST random List]
+tracks = 10
+amount = 25
+mpe = no
+track 1 = Stock: Drums
+track 2-10 = VST: All (List)
+
+[One Track]
+tracks = 1
+amount = 25
+mpe = no
+track 1 = VST: All Installed

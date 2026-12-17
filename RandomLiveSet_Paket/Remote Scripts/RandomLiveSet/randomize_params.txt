@@ -1,0 +1,27 @@
+# Welche Parameter "Randomize" bei Stock-Instrumenten veraendert.
+# Format:  Device = Muster, Muster, ...   (* steht fuer beliebigen Text, Gross/Klein egal)
+# "exclude" gilt fuer alle Devices, "default" fuer Devices ohne eigene Zeile.
+# Passt keine Zeile zu einem Parameternamen, werden alle stufenlosen Parameter genommen.
+# Die Parameternamen eines Devices stehen nach dem ersten "Randomize" in Lives Log.txt.
+# Parameter ausgeschalteter Sektionen (Oszillator, Filter, LFO ...) werden uebersprungen.
+# Aenderungen an dieser Datei gelten ab dem naechsten Klick. Racks benutzen immer die belegten Makros.
+
+exclude = *device on*, *volume*, *vel*, *level*, *< key*, *< random*, *pan*, *transpose*, *pitch*, *tune*, *coarse*, *voices*, *glide*, *porta*, *gain*, *output*
+
+# VST/AU: veraendert werden die Parameter, die im Plugin-Geraet sichtbar sind ("Configure"),
+# ausser diesen:
+plugin_exclude = *volume*, *master*, *output*, *bypass*, *tune*, *pitch*, *transpose*, *octave*, *semi*, *bend*
+
+default = *freq*, *res*, *attack*, *decay*, *release*, *shape*, *position*, *detune*, *drive*, *lfo*, *color*, *tone*, *bright*, *amount*
+
+Operator      = Filter Freq, Filter Res, Fe Amount, *Attack, *Decay, *Release, *Feedb*, Tone, LFO Amt*, LFO Rate, *Drive
+Analog        = F* Freq, F* Res*, *Attack*, *Decay*, *Release*, OSC* Shape, OSC* PW, OSC* Detune, LFO* Speed, F* Drive, Noise Color
+Wavetable     = Osc * Pos, Osc * Effect *, Flt ? Freq, Flt ? Res, Flt ? Drive, *Attack, *Decay, *Release, LFO * Rate, Sub Tone, Unison Amount
+Drift         = *Freq*, *Res*, *Attack*, *Decay*, *Release*, *Shape*, LFO Rate, LFO Amt*, Drift, Thickness, *Shape Mod*
+Meld          = *Freq*, *Res*, *Attack*, *Decay*, *Release*, *Macro*, *LFO*Rate*, *Drive*
+Collision     = *Decay*, *Material*, *Radius*, *Brightness*, *Inharm*, *Hit*, *Ratio*, *Stiffness*, *Noise*, *Color*, *Freq*, *Release*
+Tension       = *Decay*, *Damping*, *Inharm*, *Stiffness*, *Position*, *Force*, *Friction*, *Freq*, *Reso*, *Attack*, *Release*
+Electric      = *Stiffness*, *Force*, *Noise*, *Tine*, *Tone*, *Decay*, *Symmetry*, *Distance*, *Release*
+Sampler       = Filter Freq, Filter Res, Fe *, Ve Attack, Ve Decay, Ve Release, L * Rate, *Drive
+Simpler       = Filter Freq, Filter Res, Fe *, Ve Attack, Ve Decay, Ve Release, L Rate, *Drive
+Drum Sampler  = *Attack*, *Decay*, *Hold*, *Freq*, *Res*, *Start*, *Effect*

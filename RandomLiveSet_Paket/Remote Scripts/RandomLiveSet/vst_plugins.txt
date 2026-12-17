@@ -1,0 +1,150 @@
+# Plugin = Synthese, MPE      (MPE weglassen, wenn das Plugin kein MPE kann)
+# Synthese: Keys, Analog, Wavetable, FM-Digital, Sampler, Hybrid, Acoustic Instruments, Experimentell
+
+# --- Keys
+Farfisa V = Keys
+Solina V2 = Keys
+VOX Continental V2 = Keys
+Mellotron V = Keys
+Augmented GRAND PIANO = Keys, MPE
+B-3 V2 = Keys
+Clavinet V = Keys
+CP-70 V = Keys
+Lounge Lizard Session 4 = Keys
+Piano V3 = Keys
+Stage-73 V2 = Keys
+Wurli V3 = Keys
+Kee Bass = Keys
+
+# --- Analog
+CS-80 V4 = Analog, MPE
+Diva = Analog, MPE
+Jun-6 V = Analog, MPE
+Jup-8 V4 = Analog, MPE
+Jup-8000 V = Analog, MPE
+Prophet-5 V = Analog, MPE
+OP-Xa V = Analog, MPE
+SEM V3 = Analog, MPE
+Synthx V = Analog, MPE
+KORG MS-20 V = Analog, MPE
+Mini V4 = Analog, MPE
+MiniBrute V = Analog, MPE
+Miniverse = Analog, MPE
+Model D = Analog, MPE
+Mariana = Analog, MPE
+Vocoder V = Analog, MPE
+Model 15 = Analog, MPE
+ACE = Analog, MPE
+Acid V = Analog
+ARP 2600 V3 = Analog
+Axxess = Analog
+BA-1 = Analog
+CS-80 V3 = Analog
+Invader 2 = Analog
+Knif Audio Knifonium = Analog
+Matrix-12 V2 = Analog
+Modular V3 = Analog
+POLYFREQ = Analog
+Prophet V3 = Analog
+RRS Ivoks = Analog
+Surrealistic MG-1 Plus = Analog
+Synthesizer Expander Module = Analog
+Synthi V = Analog
+UADx PolyMAX Synth = Analog
+Ultra Analog Session 2 = Analog
+TyrellN6 = Analog
+
+# --- Wavetable
+Animoog Z = Wavetable, MPE
+Prophet-VS V = Wavetable, MPE
+SQ80 V = Wavetable, MPE
+Massive = Wavetable
+Junior-Lite = Wavetable, MPE
+
+# --- FM-Digital
+CZ V = FM-Digital, MPE
+Dexed = FM-Digital, MPE
+F-em = FM-Digital, MPE
+VMEGAfm = FM-Digital, MPE
+quiver boom = FM-Digital, MPE
+Bazille = FM-Digital, MPE
+chipsounds = FM-Digital
+DX7 V = FM-Digital
+miniBit = FM-Digital
+Synclavier V = FM-Digital
+MiniFreak V = FM-Digital
+
+# --- Sampler
+CMI V = Sampler, MPE
+Emulator II V = Sampler, MPE
+FRMS = Sampler, MPE
+Salome = Sampler, MPE
+VU202 = Sampler
+
+# --- Hybrid
+Equator2 = Hybrid, MPE
+Falcon = Hybrid, MPE
+Pigments = Hybrid, MPE
+Surge XT = Hybrid, MPE
+Pure LoFi = Hybrid, MPE
+Analog Lab V = Hybrid
+
+# --- Experimentell
+Aalto = Experimentell, MPE
+Kaivo = Experimentell, MPE
+Atoms = Experimentell, MPE
+Generate = Experimentell, MPE
+Kult = Experimentell, MPE
+Synplant = Experimentell, MPE
+Zyklop = Experimentell, MPE
+Noisy2 = Experimentell, MPE
+Pendulate = Experimentell, MPE
+Unfiltered Audio LION = Experimentell, MPE
+Entanglement = Experimentell, MPE
+Buchla Easel V = Experimentell
+
+# --- Acoustic Instruments
+SWAM Alto Flute 3 = Acoustic Instruments, MPE
+SWAM Alto Sax 3 = Acoustic Instruments, MPE
+SWAM Baritone Sax 3 = Acoustic Instruments, MPE
+SWAM Bass Clarinet 3 = Acoustic Instruments, MPE
+SWAM Bass Flute 3 = Acoustic Instruments, MPE
+SWAM Bassoon 3 = Acoustic Instruments, MPE
+SWAM Clarinet 3 = Acoustic Instruments, MPE
+SWAM Contrabassoon 3 = Acoustic Instruments, MPE
+SWAM English Horn 3 = Acoustic Instruments, MPE
+SWAM Flute 3 = Acoustic Instruments, MPE
+SWAM Oboe 3 = Acoustic Instruments, MPE
+SWAM Piccolo 3 = Acoustic Instruments, MPE
+SWAM Soprano Sax 3 = Acoustic Instruments, MPE
+SWAM Tenor Sax 3 = Acoustic Instruments, MPE
+SWAM Alto Trombone = Acoustic Instruments, MPE
+SWAM Bass Trombone = Acoustic Instruments, MPE
+SWAM Bass Tuba = Acoustic Instruments, MPE
+SWAM Double Bass Trombone = Acoustic Instruments, MPE
+SWAM Euphonium = Acoustic Instruments, MPE
+SWAM Flugelhorn = Acoustic Instruments, MPE
+SWAM Flugelhorn Eb = Acoustic Instruments, MPE
+SWAM French Horn Bb = Acoustic Instruments, MPE
+SWAM French Horn F = Acoustic Instruments, MPE
+SWAM Piccolo Trumpet = Acoustic Instruments, MPE
+SWAM Tenor Bass Trombone = Acoustic Instruments, MPE
+SWAM Tenor Trombone = Acoustic Instruments, MPE
+SWAM Trumpet = Acoustic Instruments, MPE
+SWAM Trumpet C = Acoustic Instruments, MPE
+SWAM Tuba Eb = Acoustic Instruments, MPE
+SWAM Cello 3 = Acoustic Instruments, MPE
+SWAM Double Bass 3 = Acoustic Instruments, MPE
+SWAM Viola 3 = Acoustic Instruments, MPE
+SWAM Violin 3 = Acoustic Instruments, MPE
+Augmented YANGTZE = Acoustic Instruments, MPE
+Augmented BRASS = Acoustic Instruments, MPE
+Augmented MALLETS = Acoustic Instruments, MPE
+Augmented STRINGS = Acoustic Instruments, MPE
+Augmented VOICES = Acoustic Instruments, MPE
+Augmented WOODWINDS = Acoustic Instruments, MPE
+MODO BASS 2 = Acoustic Instruments
+Strum Session 2 = Acoustic Instruments
+VB-MELLOW = Acoustic Instruments
+SynfulOrchestra = Acoustic Instruments
+BBC Symphony Orchestra = Acoustic Instruments
