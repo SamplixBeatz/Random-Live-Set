@@ -1,4 +1,4 @@
-Random Live Set (inspired by Ableton Move)
+# Random Live Set (inspired by Ableton Move)
 
 A Max for Live device that builds a random Live Set with one click: it creates MIDI tracks and loads a
 random instrument (Ableton stock sounds or your installed VST plug-ins) onto each of them.
