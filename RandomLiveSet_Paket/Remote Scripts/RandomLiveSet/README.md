@@ -45,11 +45,15 @@ to resize it; the proportions stay fixed (60 % to 250 %). The window always has 
 | Control | Function |
 |---|---|
 | Track number | The track number in Live this column controls (1-99). Missing tracks are created. |
-| **Stock / VST** | Choose between Ableton instruments and VST plug-ins. |
+| **Stock / VST / External** | Choose the instrument source: Ableton instruments, VST plug-ins or your own External Instrument presets. |
 | Category menu | Stock: the categories of Live's "Sounds" browser (Bass, Pad, Lead, ...), plus **Drums**, **Drums (Empty)** and **All**. VST: **All Installed** (default), Keys, Analog, Wavetable, FM-Digital, Sampler, Hybrid, Acoustic, Experimental, All (List). |
 | **Replace / Keep** | *Replace* loads a new random instrument (it removes all devices on the track). *Keep* leaves the track alone. |
-| **Random Preset** (Stock) | Keeps the instrument and loads a different preset of the chosen category. |
-| **Randomize** (Stock) | Changes the instrument's parameters by the amount set below. |
+| **Random Preset** (Stock only) | Keeps the instrument and loads a different preset of the chosen category. |
+| **Randomize** (Stock and VST, not External) | Changes the instrument's parameters by the amount set below. |
+
+**External** loads one of your saved External Instrument presets (the list is `RandomLiveSet/external_instruments.txt`,
+see below). The category field then shows an inactive **All (List)**. Within one run every external instrument is used at most once (hardware can only be addressed once); if there are more External columns than listed instruments, the remaining ones are reported and left unchanged. Random Preset and Randomize do not apply to external
+instruments and are hidden for such a column. *MPE only* skips external instruments.
 
 Default categories for Stock: Drums, Bass, Piano & Keys, Lead, Guitar & Plucked, Strings, Pad, Brass,
 Woodwind, Mallets, Voice, Ambience & FX.
@@ -63,7 +67,7 @@ Woodwind, Mallets, Voice, Ambience & FX.
 - **No. of Tracks**: 1 to 10 columns.
 - **MPE only**: only use instruments that support MPE (VST: entries marked with MPE in `vst_plugins.txt`).
 - **Preset menu** (bottom right): loads a preset for the whole window (number of tracks, Randomization Amount,
-  MPE only, Stock/VST and category of every track). See *Presets* below.
+  MPE only, Stock/VST/External and category of every track). See *Presets* below.
 
 ### Good to know
 
@@ -77,10 +81,12 @@ Woodwind, Mallets, Voice, Ambience & FX.
 
 ## Presets
 
-Presets are defined in `RandomLiveSet/presets.txt` (next to the Remote Script). Six are included:
+Presets are defined in `RandomLiveSet/presets.txt` (next to the Remote Script). Eight are included:
 **Stock** (the default settings), **Stock random** (track 1 Stock Drums, tracks 2-10 Stock: All), **VST** (track 1 Stock Drums, tracks 2-10 VST: Keys, Analog,
 Analog, Wavetable, FM-Digital, Hybrid, Acoustic, Acoustic, Experimental), **VST random** (track 1 Stock Drums, tracks 2-10 VST: All Installed),
-**VST random List** (track 1 Stock Drums, tracks 2-10 VST: All (List)) and **One Track** (a single VST track, All Installed).
+**VST random List** (track 1 Stock Drums, tracks 2-10 VST: All (List)), **External random** (track 1 Stock Drums, tracks 2-10 External: All (List)),
+**One Track** (a single VST track, All Installed) and **Random all** (track 1 Stock Drums; every time you choose it, tracks 2-10 are each set at random
+to Stock: All, VST: All (List) or External: All (List); in `presets.txt` this is `track 2-10 = Random`).
 Choosing a preset only changes the window; it does not create tracks until you click *Create Random Instruments*.
 Replace / Keep is not part of a preset.
 
@@ -102,6 +108,10 @@ Invalid lines are ignored and reported in Live's `Log.txt`.
   (the "Function" shown in Live's browser). Plug-ins that are not recognisable as instruments are skipped.
 - If an effect gets loaded anyway, add its name (lower case, no file extension, one per line) to
   `RandomLiveSet/non_instruments.txt`.
+- **External instruments** come from `RandomLiveSet/external_instruments.txt`: one name per line, exactly as the saved
+  External Instrument preset (`.adv`) is called in Live's browser, without `.adv`. Included: Akai S20, HYDRASYNTH,
+  LIVEN 8bit warps, MEGAfm, Microfreak, Neutron, Peak, SE1X. The presets are searched in Live's Instruments browser and
+  in your User Library. Names that cannot be found are reported in Live's status bar ("External Instrument preset not found in Live's browser: ...") and listed in Log.txt. If Live loads only an empty External Instrument, that is reported too. Live Sets (`.als`) cannot be listed.
 - The categories **Keys, Analog, Wavetable, ...** use your own list, `RandomLiveSet/vst_plugins.txt`.
   Format, one plug-in per line, name exactly as shown in Live's browser:
 

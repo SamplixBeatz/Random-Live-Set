@@ -1,0 +1,18 @@
+# Externe Instrumente (External Instrument Device) fuer "Source = External, All (List)".
+# Ein Name pro Zeile: so, wie die gespeicherte Instrument-Vorlage (.adv) im Browser heisst, ohne ".adv".
+# Gross-/Kleinschreibung egal. Zeilen mit # werden ignoriert.
+# Die Vorlagen muessen in Lives Browser auffindbar sein (User Library, z.B. unter Instruments >
+# External Instrument oder in der Sammlung "Ext. Instruments").
+
+Akai S20
+HYDRASYNTH
+iPad 12
+KAWEAI K1m
+LIVEN 8bit warps
+Malevolent
+Microfreak
+Modular System 35 & ARP 2600
+Neutron
+Peak
+Poly D
+SE1X

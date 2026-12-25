@@ -49,6 +49,7 @@ CATEGORIES = [
     ("VST: Experimentell", []),
     ("VST: All (List)", []),
     ("VST: All Installed", []),
+    ("External: All (List)", []),
 ]
 START_VOLUME_DB = -6.0  # Pegel neu erstellter Spuren (Drum Racks: 0 dB)
 EMPTY = 1     # leeres Drum Rack
@@ -56,6 +57,7 @@ ALLE = 13
 VST = 14      # ab hier VST-Kategorien, Reihenfolge wie SYNTHESE
 VST_ALL = 22
 VST_ANY = 23  # alle installierten Plugins
+EXT = 24      # externe Instrumente aus external_instruments.txt
 # Max-for-Live- und externe Instrumente: MPE nicht gesichert (Granulator III kann MPE)
 NO_MPE_CLASSES = ("MxDeviceInstrument", "ProxyInstrumentDevice")
 SYNTHESE = ['Keys', 'Analog', 'Wavetable', 'FM-Digital', 'Sampler', 'Hybrid', 'Acoustic Instruments', 'Experimentell']
@@ -63,6 +65,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 RANDOMIZE_FILE = os.path.join(HERE, "randomize_params.txt")
 PLUGIN_FILE = os.path.join(HERE, "vst_plugins.txt")
 PRESET_FILE = os.path.join(HERE, "presets.txt")
+EXTERNAL_FILE = os.path.join(HERE, "external_instruments.txt")
 WINDOW_FILE = os.path.join(HERE, "window.txt")  # Fensterposition und -groesse (global)
 NO_INSTRUMENT_FILE = os.path.join(HERE, "non_instruments.txt")
 PLUGIN_CLASSES = ("PluginDevice", "AuPluginDevice")
@@ -107,6 +110,15 @@ def is_protected(track):
 def plugin_key(name):
     name = name.strip().lower()
     for ending in (".vst3", ".vst", ".component", ".dll"):
+        if name.endswith(ending):
+            return name[:-len(ending)]
+    return name
+
+
+def ext_key(name):
+    """Schluessel fuer externe Instrumente: Kleinschreibung ohne .adv/.adg."""
+    name = re.sub(r"\s+", " ", name.strip().lower())
+    for ending in PRESET_ENDINGS:
         if name.endswith(ending):
             return name[:-len(ending)]
     return name
@@ -401,6 +413,98 @@ class RandomLiveSet(ControlSurface):
         name = preset.name.rsplit(".", 1)[0]
         track.name = "# %s" % name
         self._report.append("%d: %s" % (slot + 1, name))
+
+    # ---------- Externe Instrumente ----------
+
+    def _external_list(self):
+        """Namen aus external_instruments.txt (ein Name pro Zeile, # beginnt einen Kommentar)."""
+        names = []
+        try:
+            with io.open(EXTERNAL_FILE, encoding="utf-8-sig") as handle:
+                for line in handle:
+                    line = line.split("#")[0].strip()
+                    if line:
+                        names.append(line)
+        except IOError:
+            self.log_message("RandomLiveSet: external_instruments.txt fehlt")
+        return names
+
+    def _external_items(self):
+        """Gelistete externe Instrumente im Browser: {schluessel: item}."""
+        if "ext" in self._cache:
+            return self._cache["ext"]
+        wanted = set(ext_key(name) for name in self._external_list())
+        found = {}
+
+        def collect(item, depth, limit):
+            for child in item.children:
+                if len(found) == len(wanted):
+                    return
+                if child.is_loadable and child.name.lower().endswith(PRESET_ENDINGS):
+                    key = ext_key(child.name)
+                    if key in wanted and key not in found:
+                        found[key] = child
+                elif child.is_folder and depth < limit:
+                    collect(child, depth + 1, limit)
+
+        browser = self.application().browser
+        if wanted:
+            collect(browser.instruments, 0, 4)  # gespeicherte Presets des External Instrument
+        if len(found) < len(wanted):
+            collect(browser.user_library, 0, 6)
+        missing = sorted(name for name in self._external_list() if ext_key(name) not in found)
+        if missing:
+            self.log_message("RandomLiveSet: externe Instrumente nicht gefunden: %s" % ", ".join(missing))
+        self._cache["ext_missing"] = missing
+        self._cache["ext"] = found
+        return found
+
+    def _load_external(self, slot, attempt):
+        available = [(key, item) for key, item in sorted(self._external_items().items()) if key not in self._failed]
+        used = self._cache.setdefault("ext_used", set())  # Hardware laesst sich nur einmal ansteuern
+        items = [item for key, item in available if key not in used]
+        missing = self._cache.get("ext_missing", [])
+        if missing and attempt == 0 and not self._cache.get("ext_reported"):  # Meldung nur einmal pro Lauf
+            self._cache["ext_reported"] = True
+            self._report.append("External Instrument preset not found in Live's browser: %s" % ", ".join(missing))
+        if not items or attempt >= 5:
+            if available:
+                self._report.append("%d: no unused external instrument left (each one only once)" % (slot + 1))
+            else:
+                self._report.append("%d: no external instrument preset available (see external_instruments.txt)" % (slot + 1))
+            return
+        if self._mpe == 1:  # MPE laesst sich bei externen Geraeten nicht feststellen
+            self._report.append("%d: external instruments skipped (MPE only)" % (slot + 1))
+            return
+        track = self._midi_track(slot)
+        if track is None:
+            self._report.append("%d: skipped (protected, group, audio track with content or device track)" % (slot + 1))
+            return
+        item = random.choice(items)
+        used.add(ext_key(item.name))
+        if attempt == 0 and self._is_empty(track):
+            self._set_volume(track)
+        self._clear(track)
+        self.song().view.selected_track = track
+        self.application().browser.load_item(item)
+        self._queue[0:0] = [(self._wait, slot, None)] * 3 + [(self._check_external, slot, (item.name, attempt))]
+
+    def _check_external(self, slot, info):
+        name, attempt = info
+        track = self.song().tracks[slot]
+        if not any(d.type == 1 for d in track.devices):  # nicht geladen: anderes versuchen
+            self._failed.add(ext_key(name))
+            self._clear(track)
+            self._load_external(slot, attempt + 1)
+            return
+        title = name.rsplit(".", 1)[0]
+        instrument = next(d for d in track.devices if d.type == 1)
+        self.log_message("RandomLiveSet: extern geladen: %s | Device %s (%s)" % (name, instrument.name, instrument.class_name))
+        track.name = "# %s" % title
+        if instrument.name.strip().lower() == "external instrument":  # Vorlage nicht angewendet
+            self._report.append("%d: only an empty External Instrument was loaded, preset '%s' was not applied" % (slot + 1, title))
+        else:
+            self._report.append("%d: %s" % (slot + 1, title))
 
     # ---------- VST ----------
 
@@ -773,6 +877,9 @@ class RandomLiveSet(ControlSurface):
 
     def _process(self, slot, category, attempt=0):
         label = CATEGORIES[category][0]
+        if category == EXT:
+            self._load_external(slot, 0)
+            return
         if category >= VST:
             self._load_vst(slot, category, 0)
             return

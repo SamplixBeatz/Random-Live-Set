@@ -9,6 +9,7 @@ STOCK = ["Drums", "Drums (Empty)", "Bass", "Brass", "Guitar & Plucked", "Lead", 
          "Piano & Keys", "Strings", "Voice", "Woodwind", "Ambience & FX", "All"]
 VST = ["All Installed", "Keys", "Analog", "Wavetable", "FM-Digital", "Sampler", "Hybrid", "Acoustic",
        "Experimental", "All (List)"]
+EXTERNAL = ["All (List)"]
 DEFAULT_STOCK = ["Drums", "Bass", "Piano & Keys", "Lead", "Guitar & Plucked", "Strings", "Pad", "Brass",
                  "Woodwind", "Mallets"]
 ALIASES = {"experimentel": "experimental", "experimentell": "experimental", "acoustic instruments": "acoustic",
@@ -58,11 +59,25 @@ mpe = no
 track 1 = Stock: Drums
 track 2-10 = VST: All (List)
 
+[External random]
+tracks = 10
+amount = 25
+mpe = no
+track 1 = Stock: Drums
+track 2-10 = External: All (List)
+
 [One Track]
 tracks = 1
 amount = 25
 mpe = no
 track 1 = VST: All Installed
+
+[Random all]
+tracks = 10
+amount = 25
+mpe = no
+track 1 = Stock: Drums
+track 2-10 = Random
 """
 
 
@@ -76,7 +91,7 @@ def _find(names, text):
 
 
 def parse(text, log=None):
-    """Liste von (Name, Spaltenzahl, Staerke, MPE, [(Quelle, Menuenummer)] * 10)."""
+    """Liste von Presets; je Spalte (Quelle 0 Stock / 1 VST / 2 External, Menuenummer)."""
     log = log or (lambda message: None)
     result, current = [], None
     for number, raw in enumerate(text.splitlines(), 1):
@@ -106,15 +121,20 @@ def parse(text, log=None):
                 first, last = int(span.group(1)), int(span.group(2) or span.group(1))
                 kind, _, category = value.partition(":")
                 kind = kind.strip().lower()
-                if kind not in ("stock", "vst"):
-                    raise ValueError("Art muss Stock oder VST sein")
-                names = STOCK if kind == "stock" else VST
+                if kind == "random":  # Quelle wird beim Waehlen des Presets im Fenster ausgewuerfelt
+                    for slot in range(first, last + 1):
+                        if 1 <= slot <= SLOTS:
+                            current["cells"][slot - 1] = (3, 0)
+                    continue
+                if kind not in ("stock", "vst", "external"):
+                    raise ValueError("Art muss Stock, VST oder External sein")
+                names = {"stock": STOCK, "vst": VST, "external": EXTERNAL}[kind]
                 index = _find(names, category)
                 if index is None:
                     raise ValueError("unbekannte Kategorie '%s'" % category.strip())
                 for slot in range(first, last + 1):
                     if 1 <= slot <= SLOTS:
-                        current["cells"][slot - 1] = (0 if kind == "stock" else 1, index)
+                        current["cells"][slot - 1] = ({"stock": 0, "vst": 1, "external": 2}[kind], index)
             else:
                 raise ValueError("unbekannter Schluessel")
         except (ValueError, AttributeError) as error:
